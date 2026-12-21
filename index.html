@@ -1,0 +1,168 @@
+<DOCTYPE html!>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Qahwa Café – Taste the Tradition</title>
+<meta name="claude:search" content="Order page for Qahwa Café, an Omani coffee shop. Choose quantities of Omani coffee, dates and baklava, then calculate the total price in Omani rials. Warm coffee-brown and saffron theme with hover effects.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f3e6d3; --surface:#fff8ee; --ink:#2b1a10; --muted:#6e5645;
+--brand:#4a2c1a; --brand-ink:#fff3df; --accent:#c8871f; --accent-2:#7a2e2a; --line:#dcc6a8;
+box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:#1b110b; --surface:#2a1a10; --ink:#f6e8d2; --muted:#c3a98c;
+--brand:#0f0804; --brand-ink:#f6e8d2; --accent:#e0a23a; --accent-2:#d9776c; --line:#4a3322; color-scheme:dark;
+}
+}
+:root[data-theme="dark"]{
+--bg:#1b110b; --surface:#2a1a10; --ink:#f6e8d2; --muted:#c3a98c;
+--brand:#0f0804; --brand-ink:#f6e8d2; --accent:#e0a23a; --accent-2:#d9776c; --line:#4a3322; color-scheme:dark;
+}
+{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 'Mulish',system-ui,sans-serif}
+header{background:var(--brand);color:var(--brand-ink);padding:2.5rem 1.25rem 2rem;text-align:center;border-bottom:6px solid var(--accent)}
+header h1{margin:0;font:700 clamp(1.9rem,6vw,3rem)/1.15 'Vollkorn',Georgia,serif;letter-spacing:.01em}
+header p{margin:.5rem 0 0;color:var(--accent);font:500 1.15rem 'Vollkorn',Georgia,serif;font-style:italic}
+main{max-width:640px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h2{font:700 1.5rem 'Vollkorn',Georgia,serif;margin:0 0 .25rem}
+.hint{margin:0 0 1rem;color:var(--muted)}
+.item{display:grid;grid-template-columns:84px 1fr auto;gap:.25rem 1rem;align-items:center;
+background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);
+border-radius:10px;padding:1rem 1.1rem;margin-bottom:.8rem;
+transition:transform .2s,box-shadow .2s,border-color .2s}
+.item:hover,.item:focus-within{transform:translateY(-3px);box-shadow:0 8px 18px rgba(74,44,26,.22);border-left-color:var(--accent-2)}
+.item h3{margin:0;font:700 1.2rem 'Vollkorn',Georgia,serif}
+.item .desc{margin:0;color:var(--muted);font-size:.92rem;grid-column:2;grid-row:2}
+.item h3{grid-column:2}
+.item .price{grid-column:3}
+.pic{grid-column:1;grid-row:1/3;width:84px;height:84px;object-fit:cover;border-radius:12px;border:2px solid var(--accent);align-self:center;transition:transform .3s}
+.item:hover .pic{transform:scale(1.06)}
+.price{font-weight:700;color:var(--accent-2);text-align:right}
+.qty{grid-column:3;grid-row:2;display:flex;align-items:center;gap:.4rem;justify-content:flex-end}
+.qty button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--ink);font:700 1.2rem/1 inherit;cursor:pointer;transition:background .2s,color .2s}
+.qty button:hover{background:var(--accent);color:#2b1a10}
+.qty input{width:3rem;text-align:center;font:inherit;font-weight:700;padding:.4rem 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.name{display:block;margin:1.4rem 0 1.2rem}
+.name span{display:block;font-weight:700;margin-bottom:.3rem}
+.name input{width:100%;font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{flex:1 1 auto;font:700 1rem 'Mulish',sans-serif;padding:.9rem 1.4rem;border-radius:8px;border:2px solid var(--accent);cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.btn.main{background:var(--accent);color:#2b1a10}
+.btn.main:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff;transform:scale(1.03)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--line)}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+#result{margin-top:1.4rem;padding:1.1rem 1.2rem;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:none}
+#result.show{display:block}
+#result.warn{background:var(--accent-2);color:#fff}
+#result ul{margin:.5rem 0;padding-left:1.1rem}
+#result .total{font:700 1.5rem 'Vollkorn',Georgia,serif;color:var(--accent)}
+#result.warn .total{color:#fff}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem}
+@media (prefers-reduced-motion:reduce){{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Qahwa Café – Taste the Tradition</h1>
+<p>Omani hospitality, served fresh</p>
+</header>
+<main>
+<h2>Our menu</h2>
+<p class="hint">Prices are in Omani rials (OMR). Choose how many of each you would like.</p>
+<form id="orderForm" novalidate>
+<div class="item">
+<img class="pic" src="data/coffee.jpg" alt="Omani Coffee" width="84" height="84">
+<h3>Omani Coffee (Kahwa)</h3><div class="price">1.500 OMR</div>
+<p class="desc">Cardamom and saffron coffee, poured in small cups.</p>
+<div class="qty">
+<button type="button" data-step="-1" aria-label="Fewer coffees">−</button>
+<input type="number" id="coffee" name="coffee" min="0" max="20" value="0" data-price="1.5" data-label="Omani Coffee" aria-label="Number of coffees">
+<button type="button" data-step="1" aria-label="More coffees">+</button>
+</div>
+</div>
+<div class="item">
+<img class="pic" src="data/dates.jpg" alt="Dates" width="84" height="84">
+<h3>Dates</h3><div class="price">2.000 OMR</div>
+<p class="desc">A plate of soft Omani dates, the classic pairing with kahwa.</p>
+<div class="qty">
+<button type="button" data-step="-1" aria-label="Fewer date plates">−</button>
+<input type="number" id="dates" name="dates" min="0" max="20" value="0" data-price="2" data-label="Dates" aria-label="Number of date plates">
+<button type="button" data-step="1" aria-label="More date plates">+</button>
+</div>
+</div>
+<div class="item">
+<img class="pic" src="data/baklava.jpg" alt="Baklava" width="84" height="84">
+<h3>Baklava</h3><div class="price">2.500 OMR</div>
+<p class="desc">Flaky layers of pastry with nuts and honey syrup.</p>
+<div class="qty">
+<button type="button" data-step="-1" aria-label="Fewer baklava">−</button>
+<input type="number" id="baklava" name="baklava" min="0" max="20" value="0" data-price="2.5" data-label="Baklava" aria-label="Number of baklava">
+<button type="button" data-step="1" aria-label="More baklava">+</button>
+</div>
+</div>
+<label class="name">
+<span>Your name</span>
+<input type="text" id="custName" placeholder="e.g. Ahmed" autocomplete="name">
+</label>
+<div class="actions">
+<button type="submit" class="btn main">Calculate total</button>
+<button type="reset" class="btn alt" id="resetBtn">Clear order</button>
+</div>
+</form>
+<div id="result" role="status" aria-live="polite"></div>
+</main>
+<footer>Qahwa Café – Taste the Tradition</footer>
+<script>
+const form = document.getElementById('orderForm');
+const result = document.getElementById('result');
+const inputs = [...form.querySelectorAll('input[type=number]')];
+// + / − buttons
+form.querySelectorAll('.qty button').forEach(btn => {
+btn.addEventListener('click', () => {
+const input = btn.parentElement.querySelector('input');
+const next = (parseInt(input.value, 10) || 0) + Number(btn.dataset.step);
+input.value = Math.min(20, Math.max(0, next));
+});
+});
+// Calculate total and show message
+form.addEventListener('submit', e => {
+e.preventDefault();
+const name = document.getElementById('custName').value.trim() || 'dear guest';
+let total = 0;
+const lines = [];
+inputs.forEach(input => {
+const qty = Math.min(20, Math.max(0, parseInt(input.value, 10) || 0));
+input.value = qty;
+if (qty > 0) {
+const sub = qty * Number(input.dataset.price);
+total += sub;
+lines.push(`<li>${qty} × ${input.dataset.label} = ${sub.toFixed(3)} OMR</li>`);
+}
+});
+result.classList.add('show');
+if (total === 0) {
+result.classList.add('warn');
+result.innerHTML = `<strong>Your order is empty.</strong> Add at least one item, ${name}.`;
+return;
+}
+result.classList.remove('warn');
+result.innerHTML =
+`<strong>Thank you, ${name.replace(/</g, '&lt;')}!</strong> Your order:<ul>${lines.join('')}</ul>` +
+`<div class="total">Total: ${total.toFixed(3)} OMR</div>` +
+`<div>Your order will be ready shortly. Welcome to Qahwa Café!</div>`;
+});
+// Clear message on reset
+form.addEventListener('reset', () => {
+result.className = '';
+result.innerHTML = '';
+});
+</script>
+</body>
+</html>
